@@ -1,0 +1,21 @@
+{
+  "name": "contracts_test",
+  "description": "3 contract documents with 10 cross-document questions",
+  "documents": [
+    "contract_a.pdf",
+    "contract_b.pdf",
+    "contract_c.pdf"
+  ],
+  "questions": [
+    {"question": "What are the liability limits specified across all three contracts?"},
+    {"question": "Which contract has the most favorable termination clause for the vendor?"},
+    {"question": "How do the payment terms differ between Contract A and Contract B?"},
+    {"question": "Which contracts include indemnification clauses and what do they cover?"},
+    {"question": "What are the governing law provisions in each contract?"},
+    {"question": "Do any contracts contradict each other on intellectual property ownership?"},
+    {"question": "What are the notice requirements for breach of contract across all documents?"},
+    {"question": "Which contract has the longest warranty period?"},
+    {"question": "How do the dispute resolution mechanisms compare across contracts?"},
+    {"question": "What confidentiality obligations are imposed in each contract?"}
+  ]
+}

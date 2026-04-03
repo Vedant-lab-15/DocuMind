@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #111827;
+    background: #fff;
+  }
+
+  .page { padding: 2.5cm 3cm; }
+
+  /* Cover page */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 25cm;
+    border-bottom: 2px solid #111827;
+    padding-bottom: 2cm;
+    margin-bottom: 2cm;
+  }
+
+  .cover-label {
+    font-family: Inter, sans-serif;
+    font-size: 9pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 1.5cm;
+  }
+
+  .cover-title {
+    font-family: Inter, sans-serif;
+    font-size: 28pt;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.5cm;
+  }
+
+  .cover-corpus {
+    font-family: Inter, sans-serif;
+    font-size: 14pt;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 2cm;
+  }
+
+  .cover-meta {
+    font-size: 10pt;
+    color: #6b7280;
+    line-height: 2;
+  }
+
+  /* Section headers */
+  h1 {
+    font-family: Inter, sans-serif;
+    font-size: 14pt;
+    font-weight: 600;
+    color: #111827;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 6pt;
+    margin-top: 1.5cm;
+    margin-bottom: 0.8cm;
+  }
+
+  h2 {
+    font-family: Inter, sans-serif;
+    font-size: 11pt;
+    font-weight: 500;
+    color: #374151;
+    margin-top: 0.8cm;
+    margin-bottom: 0.4cm;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.5cm 0;
+    font-size: 10pt;
+  }
+
+  th {
+    font-family: Inter, sans-serif;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b7280;
+    background: #f9fafb;
+    padding: 8pt 10pt;
+    text-align: left;
+    border: 1px solid #e5e7eb;
+  }
+
+  td {
+    padding: 7pt 10pt;
+    border: 1px solid #e5e7eb;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td { background: #f9fafb; }
+
+  /* Citation markers */
+  .citation {
+    font-family: 'Courier New', monospace;
+    font-size: 9pt;
+    color: #1d4ed8;
+  }
+
+  /* Contradiction block */
+  .contradiction-block {
+    border-left: 3px solid #b45309;
+    padding: 0.4cm 0.6cm;
+    margin: 0.5cm 0;
+    background: #fffbeb;
+  }
+
+  .contradiction-label {
+    font-family: Inter, sans-serif;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #b45309;
+    margin-bottom: 6pt;
+  }
+
+  .contradiction-table td { background: #fff; }
+  .contradiction-table th { background: #fef3c7; }
+
+  /* Answer blocks */
+  .answer-block {
+    margin: 0.5cm 0;
+    padding: 0.4cm 0;
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .query-text {
+    font-family: Inter, sans-serif;
+    font-size: 10pt;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.3cm;
+  }
+
+  .answer-text { line-height: 1.8; }
+
+  /* Source passage */
+  .source-passage {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    padding: 0.3cm 0.4cm;
+    margin: 0.3cm 0;
+    font-size: 10pt;
+  }
+
+  .source-meta {
+    font-family: Inter, sans-serif;
+    font-size: 8pt;
+    color: #6b7280;
+    margin-bottom: 4pt;
+  }
+
+  /* Page numbers */
+  @page {
+    margin: 2.5cm 3cm;
+    @bottom-right {
+      content: counter(page);
+      font-family: Inter, sans-serif;
+      font-size: 9pt;
+      color: #6b7280;
+    }
+  }
+
+  .page-break { page-break-before: always; }
+
+  .unverified-citation {
+    font-family: 'Courier New', monospace;
+    font-size: 9pt;
+    color: #b45309;
+    text-decoration: underline dotted;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Cover -->
+  <div class="cover">
+    <div class="cover-label">Confidential — Document Analysis Report</div>
+    <div class="cover-title">Document Analysis Report</div>
+    <div class="cover-corpus">{{ corpus_name }}</div>
+    <div class="cover-meta">
+      Date: {{ report_date }}<br>
+      Documents analyzed: {{ documents | length }}<br>
+      Queries processed: {{ queries | length }}<br>
+      Total source passages: {{ total_chunks }}
+    </div>
+  </div>
+
+  <!-- Section 1: Corpus Overview -->
+  <h1>Section 1 — Corpus Overview</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Document</th>
+        <th>Type</th>
+        <th>Pages</th>
+        <th>Chunks</th>
+        <th>Key Topics</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for doc in documents %}
+      <tr>
+        <td>{{ doc.filename }}</td>
+        <td>{{ doc.summary.document_type if doc.summary else '—' }}</td>
+        <td>{{ doc.page_count }}</td>
+        <td>{{ doc.chunk_count }}</td>
+        <td>{{ doc.summary.key_topics | join(', ') if doc.summary else '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Section 2: Key Findings -->
+  <div class="page-break"></div>
+  <h1>Section 2 — Key Findings</h1>
+  {% for doc in documents %}
+  <h2>{{ doc.filename }}</h2>
+  <p>{{ doc_summaries.get(doc.doc_id, 'Summary not available.') }}</p>
+  {% endfor %}
+
+  <!-- Section 3: Cross-Document Analysis -->
+  <div class="page-break"></div>
+  <h1>Section 3 — Cross-Document Analysis</h1>
+  {% for query in queries %}
+  <div class="answer-block">
+    <div class="query-text">Query {{ loop.index }}: {{ query.question }}</div>
+    <div class="answer-text">{{ query.answer }}</div>
+    {% if query.citations %}
+    <p style="margin-top:6pt; font-size:9pt; color:#6b7280;">
+      Sources: 
+      {% for c in query.citations %}
+      <span class="citation">[{{ c.doc_name }}, p.{{ c.page_number }}]</span>{% if not loop.last %}, {% endif %}
+      {% endfor %}
+    </p>
+    {% endif %}
+    {% if query.unverified_citations %}
+    <p style="margin-top:4pt; font-size:9pt; color:#b45309;">
+      Unverified citations: 
+      {% for c in query.unverified_citations %}
+      <span class="unverified-citation">[{{ c.doc_name }}, p.{{ c.page_number }}]</span>{% if not loop.last %}, {% endif %}
+      {% endfor %}
+    </p>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  <!-- Section 4: Conflicting Claims -->
+  <div class="page-break"></div>
+  <h1>Section 4 — Conflicting Claims</h1>
+  {% set all_contradictions = [] %}
+  {% for query in queries %}
+    {% for c in query.contradiction_report.contradictions %}
+      {% set _ = all_contradictions.append(c) %}
+    {% endfor %}
+  {% endfor %}
+
+  {% if all_contradictions %}
+  <table class="contradiction-table">
+    <thead>
+      <tr>
+        <th>Topic</th>
+        <th>Document A</th>
+        <th>Passage A</th>
+        <th>Document B</th>
+        <th>Passage B</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in all_contradictions %}
+      <tr>
+        <td>{{ c.topic }}</td>
+        <td><span class="citation">{{ c.doc_a_name }}, p.{{ c.doc_a_page }}</span></td>
+        <td>{{ c.doc_a_passage }}</td>
+        <td><span class="citation">{{ c.doc_b_name }}, p.{{ c.doc_b_page }}</span></td>
+        <td>{{ c.doc_b_passage }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No conflicting claims were identified across the analyzed documents.</p>
+  {% endif %}
+
+  <!-- Section 5: Source Index -->
+  <div class="page-break"></div>
+  <h1>Section 5 — Source Index</h1>
+  {% for doc_name, passages in source_index.items() %}
+  <h2>{{ doc_name }}</h2>
+  {% for passage in passages %}
+  <div class="source-passage">
+    <div class="source-meta">Page {{ passage.page_number }}{% if passage.section_heading %} · {{ passage.section_heading }}{% endif %}</div>
+    {{ passage.text }}
+  </div>
+  {% endfor %}
+  {% endfor %}
+
+</div>
+</body>
+</html>

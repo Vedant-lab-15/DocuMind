@@ -1,0 +1,33 @@
+{
+  "name": "contradictions_test",
+  "description": "4 documents with planted contradictions, 5 detection questions",
+  "documents": [
+    "doc_alpha.pdf",
+    "doc_beta.pdf",
+    "doc_gamma.pdf",
+    "doc_delta.pdf"
+  ],
+  "planted_contradictions": [
+    {
+      "topic": "effective date",
+      "doc_a": "doc_alpha.pdf",
+      "claim_a": "The agreement becomes effective on January 1, 2024.",
+      "doc_b": "doc_beta.pdf",
+      "claim_b": "The agreement becomes effective on March 15, 2024."
+    },
+    {
+      "topic": "penalty amount",
+      "doc_a": "doc_gamma.pdf",
+      "claim_a": "Late payment penalty is 1.5% per month.",
+      "doc_b": "doc_delta.pdf",
+      "claim_b": "Late payment penalty is 2% per month."
+    }
+  ],
+  "questions": [
+    {"question": "Do any documents contradict each other on the effective date?"},
+    {"question": "Are there conflicting claims about penalty amounts across documents?"},
+    {"question": "What inconsistencies exist between doc_alpha and doc_beta?"},
+    {"question": "Which documents make contradictory claims about financial terms?"},
+    {"question": "Identify all factual contradictions across the four documents."}
+  ]
+}

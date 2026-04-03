@@ -1,0 +1,23 @@
+{
+  "name": "research_test",
+  "description": "5 research papers with 10 synthesis questions",
+  "documents": [
+    "paper_1.pdf",
+    "paper_2.pdf",
+    "paper_3.pdf",
+    "paper_4.pdf",
+    "paper_5.pdf"
+  ],
+  "questions": [
+    {"question": "What methodologies are used across these research papers?"},
+    {"question": "What are the key findings that appear consistently across multiple papers?"},
+    {"question": "Which papers present conflicting conclusions on the main research topic?"},
+    {"question": "What datasets were used in these studies and how do they compare?"},
+    {"question": "What limitations do the authors acknowledge across all papers?"},
+    {"question": "How do the sample sizes compare across the studies?"},
+    {"question": "Which papers cite each other and what claims do they reference?"},
+    {"question": "What future research directions are suggested across the papers?"},
+    {"question": "How do the statistical methods differ between the papers?"},
+    {"question": "What are the practical implications synthesized from all five papers?"}
+  ]
+}
